@@ -11,15 +11,17 @@ function App() {
   const [activeCategory,setActiveCategory]=useState("All Products");
   const[cart,setCart]=useState(JSON.parse(localStorage.getItem("cart"))||[]);
 
-  useEffect(()=>{
-    axios.get("/products.json")
-    .then((response)=>{
-      setProducts(response.data);
-    })
-    .catch((error)=>{
-      console.log(error);
-    })
-  },[]);
+   useEffect(() => {
+    axios
+      .get(`${process.env.PUBLIC_URL}/products.json`)
+      .then((response) => {
+        setProducts(response.data);
+      })
+      .catch((error) => {
+        console.error("Failed to load JSON:", error);
+      });
+  }, []);
+
 
   const categories=[...new Set(products.map(p=>p.category))];
   const displayedProducts=activeCategory==="All Products"?products:products.filter((product)=>product.category===activeCategory)
@@ -71,7 +73,8 @@ function App() {
               displayedProducts.map((product)=>
                 <div key={product.id} className='product-card' style={{background:"white",padding:"20px",position:"relative",border:"1px solid #ddd", borderRadius:"6px"}}>
                   <span className='id' style={{position:"absolute" ,top:"10px",right:"10px",background:"#007bff",color:"white",padding:"2px 6px",borderRadius:"6px"}}>#{product.id}</span>
-                  <img src={`/imgs/${product.image}`} style={{maxWidth:"100px",display:"block",margin:"0 auto 20px"}}/>
+                  <img src={`${process.env.PUBLIC_URL}/imgs/${product.image}`} style={{maxWidth:"100px",display:"block",margin:"0 auto 20px"}} alt={product.title} />
+
                   <h2 style={{fontSize:"18px",margin:"0 0 10px"}}>{product.title}</h2>
                   <p className='description' style={{lineHeight:"1.5",height:"100px",color:"#666"}}>{product.description}</p>
                   <div className='info-container' style={{display:"flex",justifyContent:"space-between"}}>
